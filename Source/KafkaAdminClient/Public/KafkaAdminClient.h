@@ -39,7 +39,9 @@ public:
 	*/
 	void CreateAdmin(FString Servers, FString UserName, FString Password, TMap<EKafkaAdminConfig, FString> Configuration);
 
-	void CreateTopics(FString Servers, FString UserName, FString Password, const TMap<EKafkaAdminConfig, FString>& Configurationconst, TArray<FString>& Topics, int numPartitions, int replicationFactor, int TimeoutMs);
+	void CreateAdmin(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration = {});
+
+	void CreateTopics(TArray<FString>& Topics, int numPartitions, int replicationFactor, const TMap<FString, FString>& topicConfig, int TimeoutMs);
 
 	void DeleteTopics(TArray<FString>& Topics, int TimeoutMs);
 
@@ -53,7 +55,6 @@ private:
 	kafka::clients::AdminClient* Admin = nullptr;
 	const FString GetKafkaConfigString(EKafkaAdminConfig KafkaConfig);
 	kafka::Properties* KafkaAdminProps = nullptr;
-
-	
+	kafka::Properties* KafkaTopicProps = nullptr;
 
 };

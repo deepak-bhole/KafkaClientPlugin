@@ -4,9 +4,9 @@ using System;
 using System.IO;
 using UnrealBuildTool;
 
-public class KafkaClientPlugin : ModuleRules
+public class KafkaClients : ModuleRules
 {
-	public KafkaClientPlugin(ReadOnlyTargetRules Target) : base(Target)
+	public KafkaClients(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 		CppStandard = CppStandardVersion.Cpp17;

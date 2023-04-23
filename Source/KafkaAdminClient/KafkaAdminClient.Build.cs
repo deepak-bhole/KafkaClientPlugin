@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2023-2024 Dhriti Tech.
 
 using UnrealBuildTool;
 using System.IO;
@@ -12,15 +12,14 @@ public class KafkaAdminClient : ModuleRules
 
 		PublicIncludePaths.AddRange(
 			new string[] {
-				// ... add public include paths required here ...
-				//Path.Combine(PluginDirectory,"Source/KafkaAdminClient/Public")
+				
 			}
 			);
 				
 		
 		PrivateIncludePaths.AddRange(
 			new string[] {
-				// ... add other private include paths required here ...
+
 			}
 			);
 			
@@ -30,7 +29,6 @@ public class KafkaAdminClient : ModuleRules
 			{
 				"Core",
 				"CoreUObject"
-				// ... add other public dependencies that you statically link with here ...
 			}
 			);
 			
@@ -39,11 +37,10 @@ public class KafkaAdminClient : ModuleRules
 			new string[]
 			{
 				"Engine",
-				"KafkaClientPluginLibrary",
-
-				// ... add private dependencies that you statically link with here ...	
+				"KafkaClientPluginLibrary"
 			}
 			);
+
 		bEnableExceptions = true;
 		bUseRTTI = true;
 

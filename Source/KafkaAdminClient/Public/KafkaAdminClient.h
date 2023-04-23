@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright (c) 2023-2024 Dhriti Tech.
 
 #pragma once
 
@@ -45,9 +45,9 @@ public:
 
 	void DeleteTopics(TArray<FString>& Topics, int TimeoutMs);
 
-	void ListTopics(int TimeoutMs = 5000);
+	const TArray<FString> ListTopics(int TimeoutMs = 5000);
 
-	void DeleteRecords(const TTuple<FString, int32, int64>& TopicPartitionOffsets, int TimeoutMs = 5000);
+	void DeleteRecords(FString Topic, int32 Partition, int64 Offsets, int TimeoutMs);
 
 private:
 

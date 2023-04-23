@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+ // Copyright (c) 2023-2024 Dhriti Tech.
 
 #include "KafkaConsumerClient.h"
 #include "HAL/RunnableThread.h"

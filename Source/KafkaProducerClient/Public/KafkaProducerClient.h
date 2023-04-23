@@ -35,25 +35,19 @@ public:
 	/**
     * Create a kafka producer.
     * 
-    * @param Servers Container whose values are summed.
-	* @param UserName authorization user/key.
-	* @param Password authorization password.
 	* @param Configuration List of EKafkaProducerConfig,String map.
 	* @param bAutoEventPool=true create thread that porcess events on the BG.
 	* @warning Call it once only.
     */
-	void CreateProducer(FString Servers, FString UserName, FString Password, TMap<EKafkaProducerConfig, FString> Configuration, bool bAutoEventPool = true);
+	void CreateProducer(TMap<EKafkaProducerConfig, FString> Configuration, bool bAutoEventPool = true);
 
 	/**
 	* Create a kafka producer.
 	* 
-	* @param Servers Container whose values are summed.
-	* @param UserName authorization user/key.
-	* @param Password authorization password.
 	* @param Configuration List of String,String map.
 	* @param bAutoEventPool=true create thread that porcess events on the BG.
 	*/
-	void CreateProducer(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration = {}, bool bAutoEventPool = true);
+	void CreateProducer(TMap<FString, FString> Configuration = {}, bool bAutoEventPool = true);
 
 	/**
 	* Produce Single record.

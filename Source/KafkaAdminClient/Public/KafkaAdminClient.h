@@ -31,22 +31,50 @@ public:
 	/**
 	* Create a kafka Admin.
 	*
-	* @param Servers Container whose values are summed.
-	* @param UserName authorization user/key.
-	* @param Password authorization password.
-	* @param Configuration List of EKafkaAdminConfig,String map.
+	* @param Configuration List of (EKafkaAdminConfig, String) map.
 	* @warning Call it once only.
 	*/
-	void CreateAdmin(FString Servers, FString UserName, FString Password, TMap<EKafkaAdminConfig, FString> Configuration);
+	void CreateAdmin(TMap<EKafkaAdminConfig, FString> Configuration);
 
-	void CreateAdmin(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration = {});
+	/**
+	* Create a kafka Admin.
+	*
+	* @param Configuration List of (String, String) map.
+	* @warning Call it once only.
+	*/
+	void CreateAdmin(TMap<FString, FString> Configuration);
 
+	/**
+	* Create kafka Topics.
+	*
+	* @param Topics list to be created.
+	* @param numPartitions in the topics.
+	* @param replicationFactor of topics.
+	* @param topic Configuration List of (String,String) map.
+	*/
 	void CreateTopics(TArray<FString>& Topics, int numPartitions, int replicationFactor, const TMap<FString, FString>& topicConfig, int TimeoutMs);
 
+	/**
+	* Delete kafka Topics.
+	*
+	* @param Topics list to be Deleted.
+	*/
 	void DeleteTopics(TArray<FString>& Topics, int TimeoutMs);
 
+	/**
+	* List kafka Topics.
+	*
+	* @return Topics list.
+	*/
 	const TArray<FString> ListTopics(int TimeoutMs = 5000);
 
+	/**
+	* Delete kafka Topics records.
+	*
+	* @param Topic from which record to be deleted.
+	* @param Partition of topic.
+	* @param Offsets of record.
+	*/
 	void DeleteRecords(FString Topic, int32 Partition, int64 Offsets, int TimeoutMs);
 
 private:

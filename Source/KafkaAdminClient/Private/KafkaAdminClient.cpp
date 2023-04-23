@@ -11,23 +11,23 @@ void FKafkaAdminClientModule::StartupModule()
 {
 	UE_LOG(LogKafkaAdmin, Display, TEXT("KafkaAdminClient Startup"));
 	FKafkaAdminClientModule::AdminSingleton = this;
-	
 }
 
 void FKafkaAdminClientModule::ShutdownModule()
 {
 	UE_LOG(LogKafkaAdmin, Display, TEXT("KafkaAdmin Shutdown"));
+
 	if (Admin)
 	{
 		delete Admin;
 		Admin = nullptr;
 	}
+
 	if (KafkaAdminProps)
 	{
 		delete KafkaAdminProps;
 		KafkaAdminProps = nullptr;
 	}
-
 }
 
 FKafkaAdminClientModule& FKafkaAdminClientModule::Get()
@@ -42,7 +42,7 @@ FKafkaAdminClientModule& FKafkaAdminClientModule::Get()
 	return *AdminSingleton;
 }
 
-void FKafkaAdminClientModule::CreateAdmin(FString Servers, FString UserName, FString Password, TMap<EKafkaAdminConfig, FString> Configuration)
+void FKafkaAdminClientModule::CreateAdmin(TMap<EKafkaAdminConfig, FString> Configuration)
 {
 	TMap<FString, FString> Configurations;
 
@@ -51,33 +51,29 @@ void FKafkaAdminClientModule::CreateAdmin(FString Servers, FString UserName, FSt
 		Configurations.Add(GetKafkaConfigString(pair.Key), pair.Value);
 	}
 
-	CreateAdmin(Servers, UserName, Password, Configurations);
-
+	CreateAdmin(Configurations);
 }
 
-void FKafkaAdminClientModule::CreateAdmin(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration)
+void FKafkaAdminClientModule::CreateAdmin(TMap<FString, FString> Configuration)
 {
 	if (KafkaAdminProps)
 		delete KafkaAdminProps;
+
 	if (Admin)
 	{
 		delete Admin;
 	}
 
-	KafkaAdminProps = new kafka::Properties({
-		   {"bootstrap.servers",  std::string(TCHAR_TO_UTF8(*Servers))}
-		   /*,
-		   {"security.protocol","SASL_SSL"},
-		   {"sasl.mechanisms","PLAIN"},
-		   {"sasl.username", std::string(TCHAR_TO_UTF8(*UserName))},
-		   {"sasl.password", std::string(TCHAR_TO_UTF8(*Password)) }*/
-		});
+	KafkaAdminProps = new kafka::Properties({});
+
 	for (const TPair<FString, FString>& pair : Configuration)
 	{
 		KafkaAdminProps->put(std::string(TCHAR_TO_UTF8(*pair.Key)), std::string(TCHAR_TO_UTF8(*pair.Value)));
+		UE_LOG(LogKafkaAdmin, Display, TEXT("%s %s"), *pair.Key, *pair.Value);
 	}
 
 	Admin = new kafka::clients::AdminClient(*KafkaAdminProps);
+
 	UE_LOG(LogKafkaAdmin, Display, TEXT("Admin Created"));
 }
 
@@ -97,6 +93,7 @@ void FKafkaAdminClientModule::CreateTopics(TArray<FString>& Topics, int numParti
 	}
 
 	KafkaTopicProps = new kafka::Properties({});
+
 	for (const TPair<FString, FString>& pair : topicConfig)
 	{
 		KafkaTopicProps->put(std::string(TCHAR_TO_UTF8(*pair.Key)), std::string(TCHAR_TO_UTF8(*pair.Value)));
@@ -105,7 +102,6 @@ void FKafkaAdminClientModule::CreateTopics(TArray<FString>& Topics, int numParti
 	auto Result = Admin->createTopics(topics, numPartitions, replicationFactor, *KafkaTopicProps, std::chrono::milliseconds(TimeoutMs));
 
 	UE_LOG(LogKafkaAdmin, Display, TEXT("Create Topics Message: %s."), *FString(Result.error.toString().c_str()));
-
 }
 
 void FKafkaAdminClientModule::DeleteTopics(TArray<FString>& Topics, int TimeoutMs)
@@ -129,8 +125,7 @@ void FKafkaAdminClientModule::DeleteTopics(TArray<FString>& Topics, int TimeoutM
 const TArray<FString> FKafkaAdminClientModule::ListTopics(int TimeoutMs)
 {
 	std::set<std::string> topics;
-	//auto Result = admin::ListTopicsResult(topics);
-	
+
 	topics = Admin->listTopics(std::chrono::milliseconds(TimeoutMs)).topics;
 
 	TArray<FString> ResultFString;
@@ -166,6 +161,12 @@ const FString FKafkaAdminClientModule::GetKafkaConfigString(EKafkaAdminConfig Ka
 		return "bootstrap.servers";
 	case	EKafkaAdminConfig::SECURITY_PROTOCOL:
 		return "security.protocol";
+	case	EKafkaAdminConfig::SASL_MECHANISMS:
+		return "sasl.mechanisms";
+	case	EKafkaAdminConfig::SASL_USERNAME:
+		return "sasl.username";
+	case	EKafkaAdminConfig::SASL_PASSWORD:
+		return "sasl.password";
 	case	EKafkaAdminConfig::SASL_KERBEROS_KINIT_CMD:
 		return "sasl.kerberos.kinit.cmd";
 	case	EKafkaAdminConfig::SASL_KERBEROS_SERVICE_NAME:

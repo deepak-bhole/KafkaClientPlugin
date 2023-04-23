@@ -22,22 +22,16 @@ void UKafkaConsumerClientSubsystem::Deinitialize()
 		KafkaClients->GetConsumer()->StopConsuming();//kill the thread
 }
 
-void UKafkaConsumerClientSubsystem::CreateConsumerDefault(FString Servers, FString UserName, FString Password)
+void UKafkaConsumerClientSubsystem::CreateAdminUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration)
 {
 	if (KafkaClients->GetConsumer())
-		KafkaClients->GetConsumer()->CreateConsumer(Servers, UserName, Password, TMap<FString, FString>());
+		KafkaClients->GetConsumer()->CreateConsumer(Configuration);
 }
 
-void UKafkaConsumerClientSubsystem::CreateConsumer(FString Servers, FString UserName, FString Password, TMap<EKafkaConsumerConfig, FString> Configuration)
+void UKafkaConsumerClientSubsystem::CreateAdminRaw(TMap<FString, FString> Configuration)
 {
 	if (KafkaClients->GetConsumer())
-		KafkaClients->GetConsumer()->CreateConsumer(Servers, UserName, Password, Configuration);
-}
-
-void UKafkaConsumerClientSubsystem::CreateConsumerStr(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration)
-{
-	if (KafkaClients->GetConsumer())
-		KafkaClients->GetConsumer()->CreateConsumer(Servers, UserName, Password, Configuration);
+		KafkaClients->GetConsumer()->CreateConsumer(Configuration);
 }
 
 void UKafkaConsumerClientSubsystem::Subscribe(TArray<FString> Topics, int Timeout)

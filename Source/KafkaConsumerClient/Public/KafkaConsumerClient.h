@@ -56,47 +56,37 @@ public:
 	Not Blueprint exposed
 	*/
 
-	
 	//On consumer error callback.
 	DECLARE_EVENT_OneParam(FKafkaConsumerClientModule, FErrorEvent, const FString& Error)
 	FErrorEvent& OnError() { return ErrorEvent; }
 
-	
 	//On new messages consumed callback.
 	DECLARE_EVENT_OneParam(FKafkaConsumerClientModule, FNewMessageEvent, const TArray<FConsumerRecord>& Messages)
 	FNewMessageEvent& OnNewMessage() { return NewMessageEvent; }
 
-
 	//On Commit async callback.
 	DECLARE_EVENT_OneParam(FKafkaConsumerClientModule, FCommitEvent, const FConsumerCallback& callback)
 	FCommitEvent& OnCommit() { return CommitEvent; }
-
 	
 	//On Stop consuming callback.
 	DECLARE_EVENT(FKafkaConsumerClientModule, FStopEvent)
 	FStopEvent& OnStop() { return StopEvent; }
 
 	/**
+	* 
 	* Create a kafka Consumer.
-	*
-	* @param Servers Container whose values are summed.
-	* @param UserName authorization user/key.
-	* @param Password authorization password.
 	* @param Configuration List of EKafkaConsumerConfig,String map.
 	* @warning Call it once only.
 	*/
-	void CreateConsumer(FString Servers, FString UserName, FString Password, const TMap<EKafkaConsumerConfig, FString>& Configuration);
+	void CreateConsumer(const TMap<EKafkaConsumerConfig, FString>& Configuration);
 
 	/**
+	* 
 	* Create a kafka Consumer.
-	*
-	* @param Servers Container whose values are summed.
-	* @param UserName authorization user/key.
-	* @param Password authorization password.
 	* @param Configuration List of String,String map.
 	* @warning Call it once only.
 	*/
-	void CreateConsumer(FString Servers, FString UserName, FString Password, const TMap<FString, FString>& Configuration = {});
+	void CreateConsumer(const TMap<FString, FString>& Configuration = {});
 
 	/**
 	* Subscribe to topics.
@@ -125,7 +115,6 @@ public:
 	*
 	*/
 	void CommitAsync();
-
 
 	/**
 	* Start Consuming async.
@@ -187,11 +176,8 @@ private:
 	bool bAllCommitted = true;
 	FDateTime LastTimeCommitted = FDateTime::Now();
 	
-
-	
 protected:
 	FRunnableThread* Thread = nullptr;
 	bool bRunThread = true;
-
 
 };

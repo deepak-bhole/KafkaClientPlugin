@@ -13,8 +13,6 @@ void FKafkaConsumerClientModule::StartupModule()
 	UE_LOG(LogKafkaConsumer, Display, TEXT("KafkaConsumerClient Startup"));
 	// This code will execute after your module is loaded into memory; the exact timing is specified in the .uplugin file per-module
 	ConsumerSingleton = this;
-
-	
 }
 
 void FKafkaConsumerClientModule::ShutdownModule()
@@ -51,7 +49,7 @@ FKafkaConsumerClientModule& FKafkaConsumerClientModule::Get()
 	return *ConsumerSingleton;
 }
 
-void FKafkaConsumerClientModule::CreateConsumer(FString Servers, FString UserName, FString Password, const TMap<EKafkaConsumerConfig, FString>& Configuration)
+void FKafkaConsumerClientModule::CreateConsumer(const TMap<EKafkaConsumerConfig, FString>& Configuration)
 {
 	TMap<FString, FString> Configurations;
 
@@ -60,10 +58,10 @@ void FKafkaConsumerClientModule::CreateConsumer(FString Servers, FString UserNam
 		Configurations.Add(FKafkaConsumerClientModule::GetKafkaConfigString(pair.Key), pair.Value);
 	}
 
-	FKafkaConsumerClientModule::CreateConsumer(Servers, UserName, Password, Configurations);
+	FKafkaConsumerClientModule::CreateConsumer(Configurations);
 }
 
-void FKafkaConsumerClientModule::CreateConsumer(FString Servers, FString UserName, FString Password, const TMap<FString, FString>& Configuration)
+void FKafkaConsumerClientModule::CreateConsumer(const TMap<FString, FString>& Configuration)
 {
 
 	/*
@@ -80,15 +78,7 @@ void FKafkaConsumerClientModule::CreateConsumer(FString Servers, FString UserNam
 		delete Consumer;
 
 
-	KafkaConsumerProps = new kafka::Properties({
-		   {"bootstrap.servers",  std::string(TCHAR_TO_UTF8(*Servers))},
-		   {"enable.auto.commit", "true"}
-		   /*,
-		   {"security.protocol","SASL_SSL"},
-		   {"sasl.mechanisms","PLAIN"},
-		   {"sasl.username", std::string(TCHAR_TO_UTF8(*UserName))},
-		   {"sasl.password", std::string(TCHAR_TO_UTF8(*Password)) }*/
-		});
+	KafkaConsumerProps = new kafka::Properties({});
 
 	for (const TPair<FString, FString>& pair : Configuration)
 	{
@@ -96,6 +86,8 @@ void FKafkaConsumerClientModule::CreateConsumer(FString Servers, FString UserNam
 	}
 
 	Consumer = new kafka::clients::KafkaConsumer(*KafkaConsumerProps, kafka::clients::KafkaClient::EventsPollingOption::Manual);
+
+	UE_LOG(LogKafkaConsumer, Display, TEXT("Consumer Created"));
 }
 
 void FKafkaConsumerClientModule::Subscribe(const TArray<FString>& Topics, int TimeoutMs)
@@ -310,6 +302,12 @@ const FString FKafkaConsumerClientModule::GetKafkaConfigString(EKafkaConsumerCon
 		return "partition.assignment.strategy";
 	case	EKafkaConsumerConfig::SECURITY_PROTOCOL:
 		return "security.protocol";
+	case	EKafkaConsumerConfig::SASL_MECHANISMS:
+		return "sasl.mechanisms";
+	case	EKafkaConsumerConfig::SASL_USERNAME:
+		return "sasl.username";
+	case	EKafkaConsumerConfig::SASL_PASSWORD:
+		return "sasl.password";
 	case	EKafkaConsumerConfig::SASL_KERBEROS_KINIT_CMD:
 		return "sasl.kerberos.kinit.cmd";
 	case	EKafkaConsumerConfig::SASL_KERBEROS_SERVICE_NAME:
@@ -318,7 +316,6 @@ const FString FKafkaConsumerClientModule::GetKafkaConfigString(EKafkaConsumerCon
 		return "";
 	}
 }
-
 
 #undef LOCTEXT_NAMESPACE
 	

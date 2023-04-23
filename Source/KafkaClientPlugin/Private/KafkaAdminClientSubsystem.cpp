@@ -11,10 +11,16 @@ void UKafkaAdminClientSubsystem::Initialize(FSubsystemCollectionBase& Collection
 	KafkaClients = MakeShared<FKafkaClientsModule>(FKafkaClientsModule::Get());
 
 }
-void UKafkaAdminClientSubsystem::CreateAdmin(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration)
+void UKafkaAdminClientSubsystem::CreateAdminUsingEnumConfig(TMap<EKafkaAdminConfig, FString> Configuration)
 {
 	if (KafkaClients->GetAdmin())
-		KafkaClients->GetAdmin()->CreateAdmin(Servers, UserName, Password, Configuration);
+		KafkaClients->GetAdmin()->CreateAdmin(Configuration);
+}
+
+void UKafkaAdminClientSubsystem::CreateAdminRaw(TMap<FString, FString> Configuration)
+{
+	if (KafkaClients->GetAdmin())
+		KafkaClients->GetAdmin()->CreateAdmin(Configuration);
 }
 
 void UKafkaAdminClientSubsystem::CreateTopics(TArray<FString> Topics, int numPartitions, int replicationFactor, const TMap<FString, FString> topicConfig, int TimeoutMs)
@@ -23,17 +29,6 @@ void UKafkaAdminClientSubsystem::CreateTopics(TArray<FString> Topics, int numPar
 		KafkaClients->GetAdmin()->CreateTopics(Topics, numPartitions, replicationFactor, topicConfig, TimeoutMs);
 }
 
-void UKafkaAdminClientSubsystem::CreateAdminTest(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration)
-{
-	if (KafkaClients->GetAdmin())
-		KafkaClients->GetAdmin()->CreateAdmin(Servers, UserName, Password, TMap<FString, FString>());
-}
-
-void UKafkaAdminClientSubsystem::CreateTopicsTest(TArray<FString> Topics, int numPartitions, int replicationFactor, int TimeoutMs)
-{
-	if (KafkaClients->GetAdmin())
-		KafkaClients->GetAdmin()->CreateTopics(Topics, numPartitions, replicationFactor, TMap<FString, FString>(), TimeoutMs);
-}
 
 void UKafkaAdminClientSubsystem::DeleteTopics(TArray<FString> Topics, int TimeoutMs)
 {

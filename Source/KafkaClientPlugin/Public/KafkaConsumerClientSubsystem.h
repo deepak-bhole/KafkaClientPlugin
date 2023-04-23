@@ -32,38 +32,52 @@ public:
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCommit, const FConsumerCallback&, CommitCallback);
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnNewMessage, const TArray<FConsumerRecord>&, Messages);
 
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
-		void CreateConsumerDefault(FString Servers, FString UserName, FString Password);
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
-		void CreateConsumer(FString Servers, FString UserName, FString Password, TMap<EKafkaConsumerConfig, FString> Configuration);
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
-		void CreateConsumerStr(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration);
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Subscribe", ToolTip = "Subscribe to topics", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer by common config Enum", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = ""), Category = "KafkaClient|Consumer")
+		void CreateAdminUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration);
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer by String maps config", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = ""), Category = "KafkaClient|Consumer")
+		void CreateAdminRaw(TMap<FString, FString> Configuration);
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Subscribe", ToolTip = "Subscribe to topics", Keywords = ""), Category = "KafkaClient|Consumer")
 		void Subscribe(TArray<FString> Topics, int Timeout = 1000);
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Unsubscribe", ToolTip = "Unsubscribe from all topics.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Unsubscribe", ToolTip = "Unsubscribe from all topics.", Keywords = ""), Category = "KafkaClient|Consumer")
 		void Unsubscribe(int Timeout = 1000);
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Commit", ToolTip = "Commit offsets synchronous.warning Blocking.might consume same record multiple times.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Commit", ToolTip = "Commit offsets synchronous.warning Blocking.might consume same record multiple times.", Keywords = ""), Category = "KafkaClient|Consumer")
 		bool Commit();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Commit Async", ToolTip = "", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Commit Async", ToolTip = "", Keywords = ""), Category = "KafkaClient|Consumer")
 		void CommitAsync();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Start Consuming", ToolTip = "Start Consuming async.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Start Consuming", ToolTip = "Start Consuming async.", Keywords = ""), Category = "KafkaClient|Consumer")
 		int32 StartConsuming();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Stop Consuming", ToolTip = "Stop Consuming async, OnStop callback called.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Stop Consuming", ToolTip = "Stop Consuming async, OnStop callback called.", Keywords = ""), Category = "KafkaClient|Consumer")
 		void StopConsuming();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Pause Consuming", ToolTip = "Pause consuming records until ContinueConsuming is called.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Pause Consuming", ToolTip = "Pause consuming records until ContinueConsuming is called.", Keywords = ""), Category = "KafkaClient|Consumer")
 		void PauseConsuming();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Resume Consuming", ToolTip = "Resume consuming records after pause.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Resume Consuming", ToolTip = "Resume consuming records after pause.", Keywords = ""), Category = "KafkaClient|Consumer")
 		void ResumeConsuming();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Get Subscription", ToolTip = "Get all subscription topics.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Get Subscription", ToolTip = "Get all subscription topics.", Keywords = ""), Category = "KafkaClient|Consumer")
 		TArray<FString> GetSubscription();
-	UFUNCTION(BlueprintCallable, meta = (DisplayName = "SetGoupId", ToolTip = "Set group Id of this consumer.", Keywords = "KafkaClient sample test testing"), Category = "KafkaClient|Consumer")
+
+	UFUNCTION(BlueprintCallable, meta = (DisplayName = "SetGoupId", ToolTip = "Set group Id of this consumer.", Keywords = ""), Category = "KafkaClient|Consumer")
 		void SetGroupId(FString GroupId);
+
+
 	UPROPERTY(BlueprintAssignable, meta = (DisplayName = "OnConsumerError", ToolTip = "On consumer error callback.", Keywords = ""), Category = "KafkaClient|Consumer")
 		FConsumerError OnConsumerError;
+
 	UPROPERTY(BlueprintAssignable, meta = (DisplayName = "OnConsumeStopped", ToolTip = "On Stop consuming callback.", Keywords = ""), Category = "KafkaClient|Consumer")
 		FConsumingStopped OnConsumingStopped;
+
 	UPROPERTY(BlueprintAssignable, meta = (DisplayName = "OnCommit", ToolTip = "On Commit async callback.", Keywords = ""), Category = "KafkaClient|Consumer")
 		FOnCommit OnCommit;
+
 	UPROPERTY(BlueprintAssignable, meta = (DisplayName = "OnNewMessage", ToolTip = "On new messages consumed callback.", Keywords = ""), Category = "KafkaClient|Consumer")
 		FOnNewMessage OnNewMessage;
 

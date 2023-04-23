@@ -11,8 +11,7 @@ FKafkaProducerClientModule* FKafkaProducerClientModule::ProducerSingleton = null
 void FKafkaProducerClientModule::StartupModule()
 {
 	UE_LOG(LogKafkaProducer, Display, TEXT("KafkaProducerClient Startup"));
-	if (!ProducerSingleton)
-		FKafkaProducerClientModule::ProducerSingleton = this;
+	FKafkaProducerClientModule::ProducerSingleton = this;
 }
 
 void FKafkaProducerClientModule::ShutdownModule()
@@ -44,7 +43,7 @@ FKafkaProducerClientModule& FKafkaProducerClientModule::Get()
 	return *ProducerSingleton;
 }
 
-void FKafkaProducerClientModule::CreateProducer(FString Servers, FString UserName, FString Password, TMap<EKafkaProducerConfig, FString> Configuration, bool bAutoEventPool)
+void FKafkaProducerClientModule::CreateProducer(TMap<EKafkaProducerConfig, FString> Configuration, bool bAutoEventPool)
 {
 	TMap<FString, FString> Configurations;
 
@@ -53,10 +52,10 @@ void FKafkaProducerClientModule::CreateProducer(FString Servers, FString UserNam
 		Configurations.Add(GetKafkaConfigString(pair.Key), pair.Value);
 	}
 
-	CreateProducer(Servers, UserName, Password, Configurations, bAutoEventPool);
+	CreateProducer(Configurations, bAutoEventPool);
 }
 
-void FKafkaProducerClientModule::CreateProducer(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration, bool bAutoEventPool)
+void FKafkaProducerClientModule::CreateProducer(TMap<FString, FString> Configuration, bool bAutoEventPool)
 {
 	if (KafkaProducerProps)
 		delete KafkaProducerProps;
@@ -66,15 +65,8 @@ void FKafkaProducerClientModule::CreateProducer(FString Servers, FString UserNam
 		delete Producer;
 	}
 
-	KafkaProducerProps = new kafka::Properties({
-		   {"bootstrap.servers",  std::string(TCHAR_TO_UTF8(*Servers))},
-		   {"enable.auto.commit", "true"}
-		   /*,
-		   {"security.protocol","SASL_SSL"},
-		   {"sasl.mechanisms","PLAIN"},
-		   {"sasl.username", std::string(TCHAR_TO_UTF8(*UserName))},
-		   {"sasl.password", std::string(TCHAR_TO_UTF8(*Password)) }*/
-		});
+	KafkaProducerProps = new kafka::Properties({});
+
 	for (const TPair<FString, FString>& pair : Configuration)
 	{
 		KafkaProducerProps->put(std::string(TCHAR_TO_UTF8(*pair.Key)), std::string(TCHAR_TO_UTF8(*pair.Value)));
@@ -82,7 +74,6 @@ void FKafkaProducerClientModule::CreateProducer(FString Servers, FString UserNam
 
 	Producer = new kafka::clients::KafkaProducer(*KafkaProducerProps, bAutoEventPool ? kafka::clients::KafkaClient::EventsPollingOption::Auto : kafka::clients::KafkaClient::EventsPollingOption::Manual);
 	UE_LOG(LogKafkaProducer, Display, TEXT("Producer Created"));
-
 }
 
 void FKafkaProducerClientModule::ProduceRecord(FString Topic, FString value, int64 Id, bool bAsync)
@@ -171,12 +162,10 @@ void FKafkaProducerClientModule::Produce(FString Topic, FString value, FString k
 				{
 					ProduceEvent.Broadcast(FProducerCallback(true, UTF8_TO_TCHAR(error.message().c_str()), recordMetadata));
 				}
-
 			});
 	}
 	else
 		Producer->syncSend(Record);
-
 }
 
 void FKafkaProducerClientModule::PollEvents(int BlockingTimeoutMs)
@@ -241,6 +230,12 @@ const FString FKafkaProducerClientModule::GetKafkaConfigString(EKafkaProducerCon
 		return "transaction.timeout.ms";
 	case	EKafkaProducerConfig::SECURITY_PROTOCOL:
 		return "security.protocol";
+	case	EKafkaProducerConfig::SASL_MECHANISMS:
+		return "sasl.mechanisms";
+	case	EKafkaProducerConfig::SASL_USERNAME:
+		return "sasl.username";
+	case	EKafkaProducerConfig::SASL_PASSWORD:
+		return "sasl.password";
 	case	EKafkaProducerConfig::SASL_KERBEROS_KINIT_CMD:
 		return "sasl.kerberos.kinit.cmd";
 	case	EKafkaProducerConfig::SASL_KERBEROS_SERVICE_NAME:

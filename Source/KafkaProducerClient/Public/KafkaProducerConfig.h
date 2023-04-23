@@ -24,6 +24,9 @@ enum class EKafkaProducerConfig : uint8
 	TRANSACTIONAL_ID UMETA(ToolTip = "It's used to identify the same transactional producer instance across process restarts."),
 	TRANSACTION_TIMEOUT_MS UMETA(ToolTip = "Th maximus amount of time in milliseconds that the transaction coordinator will wait for a trnsaction status update from the producer before proactively ablrting the ongoing transaction."),
 	SECURITY_PROTOCOL UMETA(ToolTip = "Protocol used to communicate with brokers."),
+	SASL_MECHANISMS UMETA(ToolTip = "Mechanism used to communicate with brokers."),
+	SASL_USERNAME UMETA(ToolTip = "username of user for communication to brokers."),
+	SASL_PASSWORD UMETA(ToolTip = "password of user for communication to brokers."),
 	SASL_KERBEROS_KINIT_CMD UMETA(ToolTip = "Shell command to refresh or acquire the client's Kerberos ticket."),
 	SASL_KERBEROS_SERVICE_NAME UMETA(ToolTip = " The client's Kerberos principal name.")
 };

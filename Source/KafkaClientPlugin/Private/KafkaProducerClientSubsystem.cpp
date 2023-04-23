@@ -14,33 +14,25 @@ void UKafkaProducerClientSubsystem::Initialize(FSubsystemCollectionBase& Collect
 	KafkaClients->GetProducer()->OnProduce().AddUObject(this, &UKafkaProducerClientSubsystem::OnNewMessageProduced);
 }
 
-
-
-void UKafkaProducerClientSubsystem::CreateProducerDefault(FString Servers, FString UserName, FString Password)
+void UKafkaProducerClientSubsystem::CreateProducerRaw(TMap<FString, FString> Configuration, bool bAutoEventPool)
 {
 	if (KafkaClients->GetProducer())
-		KafkaClients->GetProducer()->CreateProducer(Servers, UserName, Password, TMap<FString, FString>(), true);
+		KafkaClients->GetProducer()->CreateProducer(Configuration, bAutoEventPool);
 }
 
-void UKafkaProducerClientSubsystem::CreateProducerStr(FString Servers, FString UserName, FString Password, TMap<FString, FString> Configuration)
+void UKafkaProducerClientSubsystem::CreateProducerUsingEnumConfig(TMap<EKafkaProducerConfig, FString> Configuration,bool bAutoEventPool)
 {
 	if (KafkaClients->GetProducer())
-		KafkaClients->GetProducer()->CreateProducer(Servers, UserName, Password, Configuration, true);
+		KafkaClients->GetProducer()->CreateProducer(Configuration, bAutoEventPool);
 }
 
-void UKafkaProducerClientSubsystem::CreateProducer(FString Servers, FString UserName, FString Password, TMap<EKafkaProducerConfig, FString> Configuration)
-{
-	if (KafkaClients->GetProducer())
-		KafkaClients->GetProducer()->CreateProducer(Servers, UserName, Password, Configuration, true);
-}
-
-void UKafkaProducerClientSubsystem::ProduceRecord(FString Topic, FString Value, int64 Id)
+void UKafkaProducerClientSubsystem::ProduceRecordSingleValue(FString Topic, FString Value, int64 Id)
 {
 	if (KafkaClients->GetProducer())
 		KafkaClients->GetProducer()->ProduceRecord(Topic, Value, Id);
 }
 
-void UKafkaProducerClientSubsystem::ProduceRecords(FString Topic, TMap<FString, int64> ValueIdPair)
+void UKafkaProducerClientSubsystem::ProduceRecordsMap(FString Topic, TMap<FString, int64> ValueIdPair)
 {
 	if (KafkaClients->GetProducer())
 		KafkaClients->GetProducer()->ProduceRecords(Topic, ValueIdPair);

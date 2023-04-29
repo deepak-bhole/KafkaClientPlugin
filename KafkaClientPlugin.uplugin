@@ -5,7 +5,7 @@
 	"FriendlyName": "KafkaClientPlugin",
 	"Description": "Kafka client plugin for messaging communication",
 	"Category": "Other",
-	"CreatedBy": "Deepak Bhole",
+	"CreatedBy": "Dhriti Tech",
 	"CreatedByURL": "",
 	"DocsURL": "",
 	"MarketplaceURL": "",
@@ -23,11 +23,6 @@
 				"Win64",
 				"Linux",
 				"LinuxArm64"
-			],
-			"WhitelistPlatforms": [
-				"Win64",
-				"Linux",
-				"LinuxAArch64"
 			]
 		},
 		{
@@ -38,11 +33,6 @@
 				"Win64",
 				"Linux",
 				"LinuxArm64"
-			],
-			"WhitelistPlatforms": [
-				"Win64",
-				"Linux",
-				"LinuxAArch64"
 			]
 		},
 		{
@@ -53,11 +43,6 @@
 				"Win64",
 				"Linux",
 				"LinuxArm64"
-			],
-			"WhitelistPlatforms": [
-				"Win64",
-				"Linux",
-				"LinuxAArch64"
 			]
 		},
 		{
@@ -68,11 +53,6 @@
 				"Win64",
 				"Linux",
 				"LinuxArm64"
-			],
-			"WhitelistPlatforms": [
-				"Win64",
-				"Linux",
-				"LinuxAArch64"
 			]
 		}
 	]

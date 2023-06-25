@@ -33,10 +33,10 @@ public:
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnNewMessage, const TArray<FConsumerRecord>&, Messages);
 
 	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer by common config Enum", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = ""), Category = "KafkaClient|Consumer")
-		void CreateAdminUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration);
+		void CreateConsumerUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration);
 
 	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Create Consumer by String maps config", ToolTip = "Create a kafka Consumer. Call it once.", Keywords = ""), Category = "KafkaClient|Consumer")
-		void CreateAdminRaw(TMap<FString, FString> Configuration);
+		void CreateConsumerRaw(TMap<FString, FString> Configuration);
 
 	UFUNCTION(BlueprintCallable, meta = (DisplayName = "Subscribe", ToolTip = "Subscribe to topics", Keywords = ""), Category = "KafkaClient|Consumer")
 		void Subscribe(TArray<FString> Topics, int Timeout = 1000);

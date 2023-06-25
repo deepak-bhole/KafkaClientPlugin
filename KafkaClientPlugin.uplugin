@@ -1,59 +1,58 @@
 {
-	"FileVersion": 3,
-	"Version": 1,
-	"VersionName": "1.0",
-	"FriendlyName": "KafkaClientPlugin",
-	"Description": "Kafka client plugin for messaging communication",
-	"Category": "Other",
-	"CreatedBy": "Dhriti Tech",
-	"CreatedByURL": "",
-	"DocsURL": "",
-	"MarketplaceURL": "",
-	"SupportURL": "",
-	"CanContainContent": true,
-	"IsBetaVersion": false,
-	"IsExperimentalVersion": false,
-	"Installed": false,
-	"Modules": [
-		{
-			"Name": "KafkaClients",
-			"Type": "Runtime",
-			"LoadingPhase": "PreLoadingScreen",
-			"PlatformAllowList": [
-				"Win64",
-				"Linux",
-				"LinuxArm64"
-			]
-		},
-		{
-			"Name": "KafkaProducerClient",
-			"Type": "Runtime",
-			"LoadingPhase": "PreLoadingScreen",
-			"PlatformAllowList": [
-				"Win64",
-				"Linux",
-				"LinuxArm64"
-			]
-		},
-		{
-			"Name": "KafkaConsumerClient",
-			"Type": "Runtime",
-			"LoadingPhase": "PreLoadingScreen",
-			"PlatformAllowList": [
-				"Win64",
-				"Linux",
-				"LinuxArm64"
-			]
-		},
-		{
-			"Name": "KafkaAdminClient",
-			"Type": "Runtime",
-			"LoadingPhase": "PreLoadingScreen",
-			"PlatformAllowList": [
-				"Win64",
-				"Linux",
-				"LinuxArm64"
-			]
-		}
-	]
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "KafkaClientPlugin",
+  "Description": "Kafka client plugin for messaging communication",
+  "Category": "Other",
+  "CreatedBy": "Dhriti Tech",
+  "CreatedByURL": "",
+  "DocsURL": "https://github.com/DhritiTech/KafkaPluginDocumentation",
+  "MarketplaceURL": "com.epicgames.launcher://ue/marketplace/product/73e915b553ef441ea2927d6d93bb9294",
+  "SupportURL": "",
+  "EngineVersion": "5.1.1",
+  "CanContainContent": true,
+  "Installed": true,
+  "Modules": [
+    {
+      "Name": "KafkaClients",
+      "Type": "Runtime",
+      "LoadingPhase": "PreLoadingScreen",
+      "PlatformAllowList": [
+        "Win64",
+        "Linux",
+        "LinuxArm64"
+      ]
+    },
+    {
+      "Name": "KafkaProducerClient",
+      "Type": "Runtime",
+      "LoadingPhase": "PreLoadingScreen",
+      "PlatformAllowList": [
+        "Win64",
+        "Linux",
+        "LinuxArm64"
+      ]
+    },
+    {
+      "Name": "KafkaConsumerClient",
+      "Type": "Runtime",
+      "LoadingPhase": "PreLoadingScreen",
+      "PlatformAllowList": [
+        "Win64",
+        "Linux",
+        "LinuxArm64"
+      ]
+    },
+    {
+      "Name": "KafkaAdminClient",
+      "Type": "Runtime",
+      "LoadingPhase": "PreLoadingScreen",
+      "PlatformAllowList": [
+        "Win64",
+        "Linux",
+        "LinuxArm64"
+      ]
+    }
+  ]
 }

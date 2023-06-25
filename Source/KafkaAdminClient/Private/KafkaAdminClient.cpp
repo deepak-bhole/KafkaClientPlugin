@@ -69,7 +69,6 @@ void FKafkaAdminClientModule::CreateAdmin(TMap<FString, FString> Configuration)
 	for (const TPair<FString, FString>& pair : Configuration)
 	{
 		KafkaAdminProps->put(std::string(TCHAR_TO_UTF8(*pair.Key)), std::string(TCHAR_TO_UTF8(*pair.Value)));
-		UE_LOG(LogKafkaAdmin, Display, TEXT("%s %s"), *pair.Key, *pair.Value);
 	}
 
 	Admin = new kafka::clients::AdminClient(*KafkaAdminProps);

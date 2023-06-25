@@ -22,13 +22,13 @@ void UKafkaConsumerClientSubsystem::Deinitialize()
 		KafkaClients->GetConsumer()->StopConsuming();//kill the thread
 }
 
-void UKafkaConsumerClientSubsystem::CreateAdminUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration)
+void UKafkaConsumerClientSubsystem::CreateConsumerUsingEnumConfig(TMap<EKafkaConsumerConfig, FString> Configuration)
 {
 	if (KafkaClients->GetConsumer())
 		KafkaClients->GetConsumer()->CreateConsumer(Configuration);
 }
 
-void UKafkaConsumerClientSubsystem::CreateAdminRaw(TMap<FString, FString> Configuration)
+void UKafkaConsumerClientSubsystem::CreateConsumerRaw(TMap<FString, FString> Configuration)
 {
 	if (KafkaClients->GetConsumer())
 		KafkaClients->GetConsumer()->CreateConsumer(Configuration);
